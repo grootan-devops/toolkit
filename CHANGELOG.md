@@ -6,6 +6,18 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-11-30
+
+### Changed
+
+- Updated [`@biomejs/biome`](https://github.com/biomejs/biome) from [`2.6.8` to `2.6.9`](https://app.renovatebot.com/package-diff?name=%40biomejs%2Fbiome&from=2.6.8&to=2.6.9)
+- Updated [`apache/maven`](https://github.com/apache/maven) from [`3.10.1` to `3.10.2`](https://github.com/apache/maven/releases/tag/3.10.2)
+- Updated [`astral-sh/uv`](https://github.com/astral-sh/uv) from [`0.13.9` to `0.13.10`](https://github.com/astral-sh/uv/releases/tag/0.13.10)
+- Updated [`docker/buildx-bin`](https://github.com/docker/buildx) from `0.39.0` to `0.39.1`
+- Updated [`helm-unittest/helm-unittest`](https://github.com/helm-unittest/helm-unittest) from [`1.2.1` to `1.3.0`](https://github.com/helm-unittest/helm-unittest/releases/tag/1.3.0)
+- Updated [`opentofu/opentofu`](https://github.com/opentofu/opentofu) from [`1.13.9` to `1.13.10`](https://github.com/opentofu/opentofu/releases/tag/1.13.10)
+- Updated `redhat/ubi9-minimal` from `9.9-1795001629` to `9.9-1795198179`
+
 ## [2.2.0] - 2026-11-19
 
 ### Changed
