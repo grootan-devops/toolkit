@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=redhat/ubi9-minimal versioning=redhat
-ARG BASE_IMAGE_TAG=9.9-1795198179
+ARG BASE_IMAGE_TAG=9.9-1796160797
 
 # renovate: datasource=docker depName=python
 ARG PYTHON_VERSION=3.12
@@ -12,7 +12,7 @@ ARG HADOLINT_VERSION=2.15.1
 # renovate: datasource=docker depName=docker/buildx extractVersion=^v?(?<version>.+)$
 ARG BUILDX_VERSION=0.39.1
 # renovate: datasource=github-releases depName=aquasecurity/trivy extractVersion=^v?(?<version>.+)$
-ARG TRIVY_VERSION=0.76.2
+ARG TRIVY_VERSION=0.77.0
 # renovate: datasource=github-releases depName=helm/helm extractVersion=^v?(?<version>.+)$
 ARG HELM_VERSION=4.3.2
 # renovate: datasource=github-releases depName=terraform-linters/tflint extractVersion=^v?(?<version>.+)$
@@ -20,17 +20,17 @@ ARG TFLINT_VERSION=0.66.0
 # renovate: datasource=github-releases depName=terraform-docs/terraform-docs extractVersion=^v?(?<version>.+)$
 ARG TF_DOCS_VERSION=0.25.1
 # renovate: datasource=github-releases depName=norwoodj/helm-docs extractVersion=^v?(?<version>.+)$
-ARG HELM_DOCS_VERSION=1.14.2
+ARG HELM_DOCS_VERSION=1.15.1
 # renovate: datasource=github-releases depName=betterleaks/betterleaks extractVersion=^v?(?<version>.+)$
 ARG BETTERLEAKS_VERSION=1.10.1
 # renovate: datasource=github-releases depName=google/go-containerregistry extractVersion=^v?(?<version>.+)$
 ARG CRANE_VERSION=0.22.1
 # renovate: datasource=npm depName=@biomejs/biome
-ARG BIOME_CLI_VERSION=2.6.9
+ARG BIOME_CLI_VERSION=2.6.10
 # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v?(?<version>.+)$
 ARG ACTIONLINT_VERSION=1.7.12
 # renovate: datasource=github-releases depName=koalaman/shellcheck extractVersion=^v?(?<version>.+)$
-ARG SHELLCHECK_VERSION=0.11.0
+ARG SHELLCHECK_VERSION=0.12.0
 # renovate: datasource=github-releases depName=helm-unittest/helm-unittest extractVersion=^v?(?<version>.+)$
 ARG HELM_UNITTEST_VERSION=1.3.0
 # renovate: datasource=github-tags depName=golang/go extractVersion=^go(?<version>.+)$
@@ -42,17 +42,17 @@ ARG GOSEC_VERSION=2.30.0
 # renovate: datasource=github-releases depName=golangci/golangci-lint extractVersion=^v?(?<version>.+)$
 ARG GOLANGCI_LINT_VERSION=2.15.0
 # renovate: datasource=github-releases depName=hashicorp/terraform extractVersion=^v?(?<version>.+)$
-ARG TERRAFORM_VERSION=1.17.2
+ARG TERRAFORM_VERSION=1.17.3
 # renovate: datasource=github-releases depName=opentofu/opentofu extractVersion=^v?(?<version>.+)$
-ARG TOFU_VERSION=1.13.10
+ARG TOFU_VERSION=1.13.11
 # renovate: datasource=github-releases depName=adoptium/temurin25-binaries extractVersion=^jdk-(?<version>.+)$
 ARG JAVA_VERSION=25.0.4.1+1
 # renovate: datasource=github-releases depName=apache/maven extractVersion=^maven-(?<version>.+)$
 ARG MAVEN_VERSION=3.10.2
 # renovate: datasource=github-releases depName=astral-sh/uv extractVersion=^v?(?<version>.+)$
-ARG UV_VERSION=0.13.10
+ARG UV_VERSION=0.13.12
 # renovate: datasource=github-tags depName=nodejs/node extractVersion=^v?(?<version>.+)$
-ARG NODE_VERSION=26.13.1
+ARG NODE_VERSION=26.14.0
 # renovate: datasource=npm depName=npm
 ARG NPM_VERSION=12.2.3
 # renovate: datasource=npm depName=yarn

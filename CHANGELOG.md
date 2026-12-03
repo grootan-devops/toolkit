@@ -6,6 +6,20 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-03
+
+### Changed
+
+- Updated [`@biomejs/biome`](https://github.com/biomejs/biome) from [`2.6.9` to `2.6.10`](https://app.renovatebot.com/package-diff?name=%40biomejs%2Fbiome&from=2.6.9&to=2.6.10)
+- Updated [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) from [`0.76.2` to `0.77.0`](https://github.com/aquasecurity/trivy/releases/tag/0.77.0)
+- Updated [`astral-sh/uv`](https://github.com/astral-sh/uv) from [`0.13.10` to `0.13.12`](https://github.com/astral-sh/uv/releases/tag/0.13.12)
+- Updated [`hashicorp/terraform`](https://github.com/hashicorp/terraform) from [`1.17.2` to `1.17.3`](https://github.com/hashicorp/terraform/releases/tag/1.17.3)
+- Updated [`koalaman/shellcheck`](https://github.com/koalaman/shellcheck) from [`0.11.0` to `0.12.0`](https://github.com/koalaman/shellcheck/releases/tag/0.12.0)
+- Updated [`nodejs/node`](https://github.com/nodejs/node) from [`26.13.1` to `26.14.0`](https://github.com/nodejs/node/releases/tag/26.14.0)
+- Updated [`norwoodj/helm-docs`](https://github.com/norwoodj/helm-docs) from [`1.14.2` to `1.15.1`](https://github.com/norwoodj/helm-docs/releases/tag/1.15.1)
+- Updated [`opentofu/opentofu`](https://github.com/opentofu/opentofu) from [`1.13.10` to `1.13.11`](https://github.com/opentofu/opentofu/releases/tag/1.13.11)
+- Updated `redhat/ubi9-minimal` from `9.9-1795198179` to `9.9-1796160797`
+
 ## [2.3.0] - 2026-11-30
 
 ### Changed
