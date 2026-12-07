@@ -53,7 +53,7 @@ helm-docs, kubectl, Argo CD CLI
 ### Containers & registries
 
 Docker CLI, Docker Buildx plugin, Buildah, Podman, crane
-(go-containerregistry)
+(go-containerregistry), AWS CLI
 
 ### Security & supply chain
 
