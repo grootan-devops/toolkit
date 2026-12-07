@@ -26,7 +26,7 @@ ARG BETTERLEAKS_VERSION=1.10.1
 # renovate: datasource=github-releases depName=google/go-containerregistry extractVersion=^v?(?<version>.+)$
 ARG CRANE_VERSION=0.22.1
 # renovate: datasource=github-releases depName=aws/aws-cli extractVersion=^(?<version>.+)$
-ARG AWSCLI_VERSION=2.43.2
+ARG AWSCLI_VERSION=2.43.3
 # renovate: datasource=npm depName=@biomejs/biome
 ARG BIOME_CLI_VERSION=2.6.9
 # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v?(?<version>.+)$
