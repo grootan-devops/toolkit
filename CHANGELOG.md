@@ -6,6 +6,12 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-07
+
+### Added
+
+- Added `aws/aws-cli` `2.43.3`
+
 ## [2.3.0] - 2026-11-30
 
 ### Changed
