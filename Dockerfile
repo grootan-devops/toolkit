@@ -25,6 +25,8 @@ ARG HELM_DOCS_VERSION=1.14.2
 ARG BETTERLEAKS_VERSION=1.10.1
 # renovate: datasource=github-releases depName=google/go-containerregistry extractVersion=^v?(?<version>.+)$
 ARG CRANE_VERSION=0.22.1
+# renovate: datasource=github-releases depName=aws/aws-cli extractVersion=^(?<version>.+)$
+ARG AWSCLI_VERSION=2.43.2
 # renovate: datasource=npm depName=@biomejs/biome
 ARG BIOME_CLI_VERSION=2.6.9
 # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v?(?<version>.+)$
@@ -77,6 +79,7 @@ ARG HELM_DOCS_VERSION
 ARG BIOME_CLI_VERSION
 ARG BETTERLEAKS_VERSION
 ARG CRANE_VERSION
+ARG AWSCLI_VERSION
 ARG ACTIONLINT_VERSION
 ARG SHELLCHECK_VERSION
 ARG GO_VERSION
@@ -117,6 +120,7 @@ RUN curl -fsSL "https://github.com/betterleaks/betterleaks/releases/download/v${
     curl -fsSL "https://github.com/norwoodj/helm-docs/releases/download/v${HELM_DOCS_VERSION}/helm-docs_${HELM_DOCS_VERSION}_Linux_x86_64.tar.gz" -o helm-docs.tar.gz & \
     curl -fsSL "https://github.com/biomejs/biome/releases/download/%40biomejs%2Fbiome%40${BIOME_CLI_VERSION}/biome-linux-x64" -o biome & \
     curl -fsSL "https://github.com/google/go-containerregistry/releases/download/v${CRANE_VERSION}/go-containerregistry_Linux_x86_64.tar.gz" -o go-containerregistry.tar.gz & \
+    curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-${AWSCLI_VERSION}.zip" -o awscliv2.zip & \
     curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" -o actionlint.tar.gz & \
     curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/v${SHELLCHECK_VERSION}/shellcheck-v${SHELLCHECK_VERSION}.linux.x86_64.tar.gz" -o shellcheck.tar.gz & \
     curl -fsSL "https://github.com/securego/gosec/releases/download/v${GOSEC_VERSION}/gosec_${GOSEC_VERSION}_linux_amd64.tar.gz" -o gosec.tar.gz & \
@@ -124,7 +128,7 @@ RUN curl -fsSL "https://github.com/betterleaks/betterleaks/releases/download/v${
     curl -fsSL "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip" -o terraform.zip & \
     curl -fsSL "https://github.com/opentofu/opentofu/releases/download/v${TOFU_VERSION}/tofu_${TOFU_VERSION}_linux_amd64.tar.gz" -o tofu.tar.gz & \
     wait && \
-    for f in betterleaks.tar.gz go.tar.gz swag.tar.gz openjdk.tar.gz maven.tar.gz uv.tar.gz node.tar.gz helm.tar.gz kubectl yq hadolint argocd tflint.zip tf-docs.tar.gz helm-docs.tar.gz biome go-containerregistry.tar.gz actionlint.tar.gz shellcheck.tar.gz gosec.tar.gz golangci-lint.tar.gz terraform.zip tofu.tar.gz; do \
+    for f in betterleaks.tar.gz go.tar.gz swag.tar.gz openjdk.tar.gz maven.tar.gz uv.tar.gz node.tar.gz helm.tar.gz kubectl yq hadolint argocd tflint.zip tf-docs.tar.gz helm-docs.tar.gz biome go-containerregistry.tar.gz awscliv2.zip actionlint.tar.gz shellcheck.tar.gz gosec.tar.gz golangci-lint.tar.gz terraform.zip tofu.tar.gz; do \
         [ -s "$f" ] || { echo "Download failed for $f" >&2; exit 1; }; \
     done && \
     mkdir -p /usr/local/go /usr/local/java /usr/local/maven /usr/local/node /usr/local/bin && \
@@ -159,6 +163,9 @@ RUN curl -fsSL "https://github.com/betterleaks/betterleaks/releases/download/v${
     mv helm-docs /usr/local/bin/ && \
     tar -xzf go-containerregistry.tar.gz crane && \
     mv crane /usr/local/bin/ && \
+    unzip -q awscliv2.zip && \
+    ./aws/install --bin-dir /usr/local/bin --install-dir /usr/local/aws-cli && \
+    rm -rf aws awscliv2.zip && \
     tar -xzf actionlint.tar.gz actionlint && \
     mv actionlint /usr/local/bin/ && \
     tar -xzf shellcheck.tar.gz --strip-components=1 "shellcheck-v${SHELLCHECK_VERSION}/shellcheck" && \
@@ -211,6 +218,7 @@ COPY --from=builder /usr/local/go /usr/local/go
 COPY --from=builder /usr/local/java /usr/local/java
 COPY --from=builder /usr/local/maven /usr/local/maven
 COPY --from=builder /usr/local/node /usr/local/node
+COPY --from=builder /usr/local/aws-cli /usr/local/aws-cli
 
 ENV NODE_HOME="/usr/local/node" \
     NODE_PATH="/usr/local/node" \
