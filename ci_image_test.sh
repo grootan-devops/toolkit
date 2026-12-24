@@ -116,7 +116,6 @@ have python3 --version
 pinned python "PYTHON_VERSION" python3 --version
 have python3.14 --version
 pinned python3.14 "PYTHON_314_VERSION" python3.14 --version
-# uv takes the installed interpreters, without a download
 pinned "uv with 3.12" "PYTHON_VERSION" env UV_PYTHON_DOWNLOADS=never uv run --no-project --python 3.12 python --version
 pinned "uv with 3.14" "PYTHON_314_VERSION" env UV_PYTHON_DOWNLOADS=never uv run --no-project --python 3.14 python --version
 
