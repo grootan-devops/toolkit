@@ -24,7 +24,7 @@ ARG TF_DOCS_VERSION=0.25.1
 # renovate: datasource=github-releases depName=norwoodj/helm-docs extractVersion=^v?(?<version>.+)$
 ARG HELM_DOCS_VERSION=1.16.1
 # renovate: datasource=github-releases depName=betterleaks/betterleaks extractVersion=^v?(?<version>.+)$
-ARG BETTERLEAKS_VERSION=1.10.1
+ARG BETTERLEAKS_VERSION=2.0.3
 # renovate: datasource=github-releases depName=google/go-containerregistry extractVersion=^v?(?<version>.+)$
 ARG CRANE_VERSION=0.22.1
 # renovate: datasource=github-releases depName=aws/aws-cli extractVersion=^(?<version>.+)$
