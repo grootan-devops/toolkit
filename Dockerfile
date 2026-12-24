@@ -3,6 +3,8 @@ ARG BASE_IMAGE_TAG=9.9-1796881798
 
 # renovate: datasource=docker depName=python
 ARG PYTHON_VERSION=3.12
+# Second runtime, called as python3.14; python and python3 stay on PYTHON_VERSION
+ARG PYTHON_314_VERSION=3.14
 # renovate: datasource=docker depName=registry.gitlab.com/gitlab-org/release-cli
 ARG RELEASE_IMAGE_TAG=0.24.0
 # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v?(?<version>.+)$
@@ -193,6 +195,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG TRIVY_VERSION
 ARG HELM_UNITTEST_VERSION
 ARG PYTHON_VERSION
+ARG PYTHON_314_VERSION
 
 WORKDIR /usr/local/bin/
 
@@ -200,7 +203,7 @@ WORKDIR /usr/local/bin/
 RUN microdnf update -y && microdnf upgrade -y && \
     microdnf --nodocs --setopt install_weak_deps=0 install -y \
         yum-utils zip unzip gzip tar xz make which git wget jq openssl less \
-        openssh-clients s-nail findutils sshpass rsync buildah podman "python${PYTHON_VERSION}" diffutils patch libatomic && \
+        openssh-clients s-nail findutils sshpass rsync buildah podman "python${PYTHON_VERSION}" "python${PYTHON_314_VERSION}" diffutils patch libatomic && \
     yum-config-manager --add-repo "https://download.docker.com/linux/centos/docker-ce.repo" && \
     microdnf install --nodocs --setopt install_weak_deps=0 -y docker-ce-cli && \
     ln -sf "/usr/bin/python${PYTHON_VERSION}" /usr/local/bin/python && \

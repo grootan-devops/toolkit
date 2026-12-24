@@ -6,6 +6,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-24
+
+### Added
+
+- Added Python `3.14` next to `3.12`, as `python3.14`. `python` and `python3` stay on `3.12`. `uv` uses it without a
+  download for a project whose `.python-version` or `requires-python` asks for `3.14`.
+
 ## [2.5.0] - 2026-12-14
 
 ### Changed

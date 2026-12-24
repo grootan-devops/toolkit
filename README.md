@@ -38,7 +38,8 @@ for versions.
 | Node.js | `NODE_HOME=/usr/local/node` |
 | npm | with `npx` and `corepack` |
 | Yarn | |
-| Python | `python` / `python3` symlinked |
+| Python 3.12 | `python` / `python3` symlinked; runs the Python libraries below |
+| Python 3.14 | `python3.14`; `uv` picks it for a project that asks for 3.14 |
 | uv | installs the Python libraries below |
 
 ### Infrastructure as code
