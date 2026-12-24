@@ -3,7 +3,7 @@ ARG BASE_IMAGE_TAG=9.9-1798010985
 
 # renovate: datasource=docker depName=python
 ARG PYTHON_VERSION=3.12
-# Second runtime, called as python3.14; python and python3 stay on PYTHON_VERSION
+# renovate: datasource=docker depName=python
 ARG PYTHON_314_VERSION=3.14
 # renovate: datasource=docker depName=registry.gitlab.com/gitlab-org/release-cli
 ARG RELEASE_IMAGE_TAG=0.24.0
