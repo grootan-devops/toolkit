@@ -6,6 +6,28 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-25
+
+### Added
+
+- Added Python `3.14` next to `3.12`, as `python3.14`. `python` and `python3` stay on `3.12`. `uv` uses it without a
+  download for a project whose `.python-version` or `requires-python` asks for `3.14`.
+
+### Changed
+
+- Updated [`@biomejs/biome`](https://github.com/biomejs/biome) from [`2.6.11` to `2.6.12`](https://app.renovatebot.com/package-diff?name=%40biomejs%2Fbiome&from=2.6.11&to=2.6.12)
+- Updated [`adoptium/temurin25-binaries`](https://github.com/adoptium/temurin25-binaries) from [`25.0.4.1+1` to `25.0.5.1+2`](https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2)
+- Updated [`astral-sh/uv`](https://github.com/astral-sh/uv) from [`0.13.15` to `0.14.0`](https://github.com/astral-sh/uv/releases/tag/0.14.0)
+- Updated [`aws/aws-cli`](https://github.com/aws/aws-cli) from [`2.43.3` to `2.44.8`](https://github.com/aws/aws-cli/tree/2.44.8)
+- Updated [`betterleaks/betterleaks`](https://github.com/betterleaks/betterleaks) from [`1.10.1` to `2.0.3`](https://github.com/betterleaks/betterleaks/releases/tag/v2.0.3). Its options and config format changed ([guide](https://github.com/betterleaks/betterleaks/blob/v2.0.3/docs/v2_migration.md)): `gitlab-ci-library` and `github-ci-library` need `2.1.0` or later with this image
+- Updated [`hadolint/hadolint`](https://github.com/hadolint/hadolint) from [`2.16.1` to `2.17.0`](https://github.com/hadolint/hadolint/releases/tag/v2.17.0)
+- Updated [`nodejs/node`](https://github.com/nodejs/node) from [`26.15.0` to `26.15.1`](https://github.com/nodejs/node/releases/tag/v26.15.1)
+- Updated [`norwoodj/helm-docs`](https://github.com/norwoodj/helm-docs) from [`1.15.1` to `1.16.1`](https://github.com/norwoodj/helm-docs/releases/tag/v1.16.1)
+- Updated [`opentofu/opentofu`](https://github.com/opentofu/opentofu) from [`1.13.11` to `1.13.13`](https://github.com/opentofu/opentofu/releases/tag/v1.13.13)
+- Updated `redhat/ubi9-minimal` from `9.9-1796881798` to `9.9-1798010985`
+- Updated [`securego/gosec`](https://github.com/securego/gosec) from [`2.30.0` to `2.31.0`](https://github.com/securego/gosec/releases/tag/v2.31.0)
+- CI calls the `github-ci-library` `2.0.0` reusable workflows instead of `1.6.0`
+
 ## [2.5.0] - 2026-12-14
 
 ### Changed

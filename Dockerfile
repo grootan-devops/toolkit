@@ -1,14 +1,16 @@
 # renovate: datasource=docker depName=redhat/ubi9-minimal versioning=redhat
-ARG BASE_IMAGE_TAG=9.9-1796881798
+ARG BASE_IMAGE_TAG=9.9-1798010985
 
 # renovate: datasource=docker depName=python
 ARG PYTHON_VERSION=3.12
+# renovate: datasource=docker depName=python
+ARG PYTHON_314_VERSION=3.14
 # renovate: datasource=docker depName=registry.gitlab.com/gitlab-org/release-cli
 ARG RELEASE_IMAGE_TAG=0.24.0
 # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v?(?<version>.+)$
 ARG YQ_VERSION=4.55.1
 # renovate: datasource=github-releases depName=hadolint/hadolint extractVersion=^v?(?<version>.+)$
-ARG HADOLINT_VERSION=2.16.1
+ARG HADOLINT_VERSION=2.17.0
 # renovate: datasource=docker depName=docker/buildx extractVersion=^v?(?<version>.+)$
 ARG BUILDX_VERSION=0.39.1
 # renovate: datasource=github-releases depName=aquasecurity/trivy extractVersion=^v?(?<version>.+)$
@@ -20,15 +22,15 @@ ARG TFLINT_VERSION=0.66.0
 # renovate: datasource=github-releases depName=terraform-docs/terraform-docs extractVersion=^v?(?<version>.+)$
 ARG TF_DOCS_VERSION=0.25.1
 # renovate: datasource=github-releases depName=norwoodj/helm-docs extractVersion=^v?(?<version>.+)$
-ARG HELM_DOCS_VERSION=1.15.1
+ARG HELM_DOCS_VERSION=1.16.1
 # renovate: datasource=github-releases depName=betterleaks/betterleaks extractVersion=^v?(?<version>.+)$
-ARG BETTERLEAKS_VERSION=1.10.1
+ARG BETTERLEAKS_VERSION=2.0.3
 # renovate: datasource=github-releases depName=google/go-containerregistry extractVersion=^v?(?<version>.+)$
 ARG CRANE_VERSION=0.22.1
 # renovate: datasource=github-releases depName=aws/aws-cli extractVersion=^(?<version>.+)$
-ARG AWSCLI_VERSION=2.43.3
+ARG AWSCLI_VERSION=2.44.8
 # renovate: datasource=npm depName=@biomejs/biome
-ARG BIOME_CLI_VERSION=2.6.11
+ARG BIOME_CLI_VERSION=2.6.12
 # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v?(?<version>.+)$
 ARG ACTIONLINT_VERSION=1.7.12
 # renovate: datasource=github-releases depName=koalaman/shellcheck extractVersion=^v?(?<version>.+)$
@@ -40,21 +42,21 @@ ARG GO_VERSION=1.27.5
 # renovate: datasource=github-releases depName=swaggo/swag extractVersion=^v?(?<version>.+)$
 ARG SWAG_VERSION=1.16.6
 # renovate: datasource=github-releases depName=securego/gosec extractVersion=^v?(?<version>.+)$
-ARG GOSEC_VERSION=2.30.0
+ARG GOSEC_VERSION=2.31.0
 # renovate: datasource=github-releases depName=golangci/golangci-lint extractVersion=^v?(?<version>.+)$
 ARG GOLANGCI_LINT_VERSION=2.16.0
 # renovate: datasource=github-releases depName=hashicorp/terraform extractVersion=^v?(?<version>.+)$
 ARG TERRAFORM_VERSION=1.17.3
 # renovate: datasource=github-releases depName=opentofu/opentofu extractVersion=^v?(?<version>.+)$
-ARG TOFU_VERSION=1.13.11
+ARG TOFU_VERSION=1.13.13
 # renovate: datasource=github-releases depName=adoptium/temurin25-binaries extractVersion=^jdk-(?<version>.+)$
-ARG JAVA_VERSION=25.0.4.1+1
+ARG JAVA_VERSION=25.0.5.1+2
 # renovate: datasource=github-releases depName=apache/maven extractVersion=^maven-(?<version>.+)$
 ARG MAVEN_VERSION=3.10.3
 # renovate: datasource=github-releases depName=astral-sh/uv extractVersion=^v?(?<version>.+)$
-ARG UV_VERSION=0.13.15
+ARG UV_VERSION=0.14.0
 # renovate: datasource=github-tags depName=nodejs/node extractVersion=^v?(?<version>.+)$
-ARG NODE_VERSION=26.15.0
+ARG NODE_VERSION=26.15.1
 # renovate: datasource=npm depName=npm
 ARG NPM_VERSION=12.2.3
 # renovate: datasource=npm depName=yarn
@@ -193,6 +195,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG TRIVY_VERSION
 ARG HELM_UNITTEST_VERSION
 ARG PYTHON_VERSION
+ARG PYTHON_314_VERSION
 
 WORKDIR /usr/local/bin/
 
@@ -200,7 +203,7 @@ WORKDIR /usr/local/bin/
 RUN microdnf update -y && microdnf upgrade -y && \
     microdnf --nodocs --setopt install_weak_deps=0 install -y \
         yum-utils zip unzip gzip tar xz make which git wget jq openssl less \
-        openssh-clients s-nail findutils sshpass rsync buildah podman "python${PYTHON_VERSION}" diffutils patch libatomic && \
+        openssh-clients s-nail findutils sshpass rsync buildah podman "python${PYTHON_VERSION}" "python${PYTHON_314_VERSION}" diffutils patch libatomic && \
     yum-config-manager --add-repo "https://download.docker.com/linux/centos/docker-ce.repo" && \
     microdnf install --nodocs --setopt install_weak_deps=0 -y docker-ce-cli && \
     ln -sf "/usr/bin/python${PYTHON_VERSION}" /usr/local/bin/python && \
